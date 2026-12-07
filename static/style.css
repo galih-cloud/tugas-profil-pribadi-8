@@ -1,0 +1,414 @@
+css body {
+    background-color: #f4f6f9;
+    font-family: Arial, sans-serif;
+}
+
+.navbar {
+    background-color: #151515;
+}
+
+
+/* =========================
+   HERO - SPACE BACKGROUND
+   ========================= */
+
+.hero {
+    position: relative;
+    overflow: hidden;
+
+    background-image:
+
+        /* ===== BINTANG ATAS ===== */
+        radial-gradient(1px 1px at 5% 10%, white, transparent),
+        radial-gradient(1.5px 1.5px at 12% 25%, white, transparent),
+        radial-gradient(1px 1px at 18% 45%, white, transparent),
+        radial-gradient(1.5px 1.5px at 25% 15%, white, transparent),
+        radial-gradient(1px 1px at 32% 35%, white, transparent),
+        radial-gradient(1.5px 1.5px at 40% 8%, white, transparent),
+        radial-gradient(1px 1px at 47% 28%, white, transparent),
+        radial-gradient(1.5px 1.5px at 55% 18%, white, transparent),
+        radial-gradient(1px 1px at 63% 40%, white, transparent),
+        radial-gradient(1.5px 1.5px at 70% 12%, white, transparent),
+        radial-gradient(1px 1px at 78% 32%, white, transparent),
+        radial-gradient(1.5px 1.5px at 85% 18%, white, transparent),
+        radial-gradient(1px 1px at 92% 42%, white, transparent),
+        radial-gradient(1.5px 1.5px at 97% 8%, white, transparent),
+
+        /* ===== BINTANG BAWAH ===== */
+        radial-gradient(1px 1px at 8% 75%, #b9d9ff, transparent),
+        radial-gradient(1.5px 1.5px at 16% 90%, white, transparent),
+        radial-gradient(1px 1px at 23% 65%, white, transparent),
+        radial-gradient(1.5px 1.5px at 30% 82%, #d8c7ff, transparent),
+        radial-gradient(1px 1px at 38% 70%, white, transparent),
+        radial-gradient(1.5px 1.5px at 46% 92%, white, transparent),
+        radial-gradient(1px 1px at 53% 62%, #b9d9ff, transparent),
+        radial-gradient(1.5px 1.5px at 61% 80%, white, transparent),
+        radial-gradient(1px 1px at 68% 68%, white, transparent),
+        radial-gradient(1.5px 1.5px at 76% 92%, #d8c7ff, transparent),
+        radial-gradient(1px 1px at 83% 72%, white, transparent),
+        radial-gradient(1.5px 1.5px at 90% 88%, white, transparent),
+        radial-gradient(1px 1px at 96% 65%, #b9d9ff, transparent),
+
+        /* ===== GLOW RUANG ===== */
+        radial-gradient(circle at 20% 30%, rgba(80, 120, 180, 0.15), transparent 25%),
+        radial-gradient(circle at 80% 20%, rgba(120, 80, 180, 0.12), transparent 25%),
+        radial-gradient(circle at 50% 100%, rgba(50, 100, 160, 0.12), transparent 30%),
+
+        /* ===== BACKGROUND ===== */
+        linear-gradient(135deg, #080b10, #151a20, #252c34);
+
+    color: white;
+    padding: 70px 20px;
+
+    animation: spaceMove 20s linear infinite;
+}
+
+
+/* =========================
+   GERAKAN BINTANG
+   ========================= */
+
+@keyframes spaceMove {
+    0% {
+        background-position:
+            0 0, 0 0, 0 0, 0 0,
+            0 0, 0 0, 0 0, 0 0,
+            0 0, 0 0, 0 0, 0 0,
+            0 0,
+            0 0, 0 0, 0 0, 0 0,
+            0 0, 0 0, 0 0, 0 0,
+            0 0, 0 0, 0 0,
+            center, center, center,
+            center;
+    }
+
+    50% {
+        background-position:
+            10px 15px, -15px 10px, 12px -10px, -10px 15px,
+            15px 8px, -12px -15px, 10px -8px, -15px 12px,
+            12px 10px, -10px -12px, 15px -8px, -12px 15px,
+            10px -10px,
+            -10px 12px, 15px -8px, -12px 15px, 10px -12px,
+            -15px 10px, 12px -15px, -10px 8px, 15px -10px,
+            -12px 12px, 10px -8px,
+            center, center, center,
+            center;
+    }
+
+    100% {
+        background-position:
+            20px 30px, -30px 20px, 24px -20px, -20px 30px,
+            30px 16px, -24px -30px, 20px -16px, -30px 24px,
+            24px 20px, -20px -24px, 30px -16px, -24px 30px,
+            20px -20px,
+            -20px 24px, 30px -16px, -24px 30px, 20px -24px,
+            -30px 20px, 24px -30px, -20px 16px, 30px -20px,
+            -24px 24px, 20px -16px,
+            center, center, center,
+            center;
+    }
+}
+
+
+/* =========================
+   METEOR / BINTANG JATUH
+   ========================= */
+
+.hero::before {
+    content: "";
+
+    position: absolute;
+
+    width: 180px;
+    height: 2px;
+
+    background: linear-gradient(90deg,
+            transparent,
+            white,
+            #8ec5ff,
+            transparent);
+
+    transform: rotate(-35deg);
+
+    top: 20%;
+    left: -200px;
+
+    filter: drop-shadow(0 0 6px white);
+
+    animation: meteor 5s linear infinite;
+}
+
+
+/* Meteor kedua */
+
+.hero::after {
+    content: "";
+
+    position: absolute;
+
+    width: 120px;
+    height: 2px;
+
+    background: linear-gradient(90deg,
+            transparent,
+            #ffffff,
+            #a7d8ff,
+            transparent);
+
+    transform: rotate(-35deg);
+
+    top: 65%;
+    left: -150px;
+
+    filter: drop-shadow(0 0 6px white);
+
+    animation: meteor2 8s linear infinite;
+}
+
+
+@keyframes meteor {
+    0% {
+        left: -200px;
+        top: 10%;
+        opacity: 0;
+    }
+
+    10% {
+        opacity: 1;
+    }
+
+    60% {
+        opacity: 1;
+    }
+
+    100% {
+        left: 110%;
+        top: 80%;
+        opacity: 0;
+    }
+}
+
+
+@keyframes meteor2 {
+    0% {
+        left: -150px;
+        top: 60%;
+        opacity: 0;
+    }
+
+    15% {
+        opacity: 1;
+    }
+
+    70% {
+        opacity: 1;
+    }
+
+    100% {
+        left: 110%;
+        top: 5%;
+        opacity: 0;
+    }
+}
+
+
+/* =========================
+   PROFILE CARD
+   ========================= */
+
+.profile-card {
+    margin-top: -45px;
+    border: none;
+    border-radius: 20px;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.12);
+}
+
+
+/* =========================
+   PROFILE ICON
+   ========================= */
+
+.profile-icon {
+    width: 100px;
+    height: 100px;
+
+    background-color: #212529;
+    color: white;
+
+    border-radius: 50%;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    font-size: 40px;
+    font-weight: bold;
+
+    margin: auto;
+}
+
+
+/* =========================
+   INFO BOX
+   ========================= */
+
+.info-box {
+    background-color: #f8f9fa;
+    border-radius: 12px;
+    padding: 18px;
+    height: 100%;
+}
+
+
+/* =========================
+   IPK BOX
+   ========================= */
+
+.ipk-box {
+    background: linear-gradient(135deg,
+            #212529,
+            #495057);
+
+    color: white;
+
+    border-radius: 20px;
+
+    padding: 30px;
+}
+
+.ipk-number {
+    font-size: 55px;
+    font-weight: bold;
+}
+
+
+/* =========================
+   TABLE
+   ========================= */
+
+.table-container {
+    background-color: white;
+
+    border-radius: 20px;
+
+    padding: 25px;
+
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.08);
+}
+
+
+/* =========================
+   FOOTER
+   ========================= */
+
+footer {
+    background-color: #151515;
+
+    color: white;
+
+    padding: 25px;
+
+    margin-top: 50px;
+}
+
+/* =========================
+   DOM & EVENTS
+   ========================= */
+.form-success {
+    color: #198754;
+    font-weight: bold;
+}
+
+.form-error {
+    color: #dc3545;
+    font-weight: bold;
+}
+
+/* =========================
+   MODAL TAMBAH DATA
+   ========================= */
+
+.modal-tambah {
+    display: none;
+    position: fixed;
+    z-index: 9999;
+    inset: 0;
+    background-color: rgba(0, 0, 0, 0.6);
+
+    align-items: center;
+    justify-content: center;
+}
+
+.modal-tambah.show {
+    display: flex;
+}
+
+.modal-content-tambah {
+    background-color: white;
+    width: 90%;
+    max-width: 500px;
+    padding: 30px;
+    border-radius: 20px;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.25);
+}
+
+.modal-header-tambah {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 25px;
+}
+
+.modal-header-tambah h3 {
+    margin-bottom: 5px;
+    font-weight: bold;
+}
+
+.modal-header-tambah p {
+    margin-bottom: 0;
+    color: #6c757d;
+}
+
+.btn-tutup {
+    border: none;
+    background: transparent;
+    font-size: 30px;
+    line-height: 1;
+    cursor: pointer;
+}
+
+.sidebar a {
+    transition: all 0.2s ease-in-out;
+}
+
+.sidebar a:hover {
+    opacity: 0.7;
+    transform: translateX(4px);
+}
+
+.sidebar a:active {
+    transform: scale(0.95);
+}
+
+/* Efek animasi transisi masuk (Fade In & Slide naik sedikit) */
+@keyframes fadeInSlide {
+    from {
+        opacity: 0;
+        transform: translateY(15px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Terapkan animasi ini ke kontainer utama halaman atau body */
+body, .container, main {
+    animation: fadeInSlide 0.3s ease-in-out;
+}
+
+/* --- Tambahan Optimasi Animasi Bintang/Meteor biar gak lag --- */
+.bintang, .meteor {
+    will-change: transform, opacity;
+    transform: translateZ(0); 
+}
