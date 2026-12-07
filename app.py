@@ -1,3 +1,4 @@
+import os
 from functools import wraps
 from flask import Flask, render_template, redirect, url_for, flash, request, session, abort
 from werkzeug.security import generate_password_hash, check_password_hash
@@ -11,7 +12,12 @@ from flask_jwt_extended import (
 from config import Config
 from forms import KontakForm, TambahDataForm
 
-app = Flask(__name__)
+BASE_DIR = os.path.abspath(os.path.join(os.path.dirname(__file__)))
+app = Flask(
+    __name__,
+    template_folder=os.path.join(BASE_DIR, "templates"),
+    static_folder=os.path.join(BASE_DIR, "static"),
+)
 app.config.from_object(Config)
 jwt = JWTManager(app)
 
